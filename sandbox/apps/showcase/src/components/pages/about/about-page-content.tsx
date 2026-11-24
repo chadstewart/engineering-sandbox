@@ -13,7 +13,7 @@ export const AboutPageContent = () => (
 		<Card className="w-full p-4">
 			<CardHeader>This is the Engineering Sandbox</CardHeader>
 			<CardDescription>
-				This is a space to explore technlogy and product ideas. There are two
+				This is a space to explore technology and product ideas. There are two
 				places to view these, in the showcase which primarily shows completed
 				ideas or the GitHub repo directly to view ideas currently being
 				explored.
@@ -54,7 +54,7 @@ export const AboutPageContent = () => (
 				</a>
 				<a
 					className="flex w-48 justify-between"
-					href="https://www.github.com/chadstewart/engineering-sandbox"
+					href="https://www.twitter.com/Chad_R_Stewart"
 					target="_blank"
 					rel="noopener"
 				>

@@ -42,10 +42,7 @@ export const ShowcaseCard = ({
 				>
 					<Icon Icon={FaGlobe} iconAlt="Live Project" />
 
-					<Icon
-						Icon={RiExternalLinkLine}
-						iconAlt="External Link to GitHub repo"
-					/>
+					<Icon Icon={RiExternalLinkLine} iconAlt="External Link to Live app" />
 				</a>
 			)}
 			<a

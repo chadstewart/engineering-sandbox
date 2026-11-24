@@ -33,10 +33,13 @@ export const Nav = ({ navItems }: NavProps) => {
 											/>
 										</AccordionTrigger>
 										<AccordionContent className="pl-8">
-											{navItem.children.map((navItemChild) => (
+											{navItem.children.map((navItemChild, index, children) => (
 												<div
-													key={navItemChild.id}
-													className={`pt-3 min-h-12 ${navItemChild.id !== navItem.children?.length && "border-b"}`}
+													key={navItemChild.text}
+													className={cn(
+														"pt-3 min-h-12",
+														index < children.length - 1 && "border-b",
+													)}
 												>
 													<NavItem {...navItemChild} />
 												</div>
