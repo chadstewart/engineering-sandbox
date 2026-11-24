@@ -35,7 +35,8 @@ export const NavItem = ({
 				<a
 					className="flex gap-2 items-center w-full m-2"
 					href={appUrl.externalUrl}
-					target={"blank"}
+					rel="noopener noreferrer"
+					target="_blank"
 				>
 					{icon && <Icon Icon={icon} iconAlt={iconAlt} />}
 					<div className="font-bold">{text}</div>
