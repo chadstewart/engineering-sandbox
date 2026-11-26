@@ -1,0 +1,43 @@
+name: Run Script Tests
+
+# Runs the tests in sandbox/scripts/ as their own check. These tests are
+# intentionally kept out of the main test suite (`pnpm test` / `test-report`)
+# and the merged coverage report, so they only run when called explicitly.
+on:
+  pull_request:
+    paths:
+      - 'sandbox/scripts/**'
+      - 'sandbox/packages/project-data/src/**'
+
+jobs:
+  test-scripts:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Fetch the source code
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # 2. Install pnpm tool
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9 # Specify your version or omit to use latest
+
+      # 3. Setup Node.js with built-in pnpm caching
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'pnpm'
+          cache-dependency-path: 'sandbox/pnpm-lock.yaml'
+
+      # 4. Install dependencies using lockfile
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+        working-directory: 'sandbox'
+
+      # 5. Run the script tests
+      - name: Run Script Tests
+        run: pnpm run test:scripts
+        working-directory: 'sandbox'
