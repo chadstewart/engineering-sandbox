@@ -11,3 +11,4 @@ storybook-static
 server/dist
 public/dist
 packages/project-data/generated
+scripts/coverage
