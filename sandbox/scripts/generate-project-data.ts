@@ -1,5 +1,6 @@
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { parseArgs } from "node:util";
 import {
 	projectDataSchema,
 	type projectDataSchemaBaseType,
@@ -9,13 +10,13 @@ import {
 const SHOWCASE_FILE_NAME = "showcase.json";
 
 const sandboxRoot = path.resolve(import.meta.dirname, "..");
-const projectsDir = path.join(sandboxRoot, "apps/projects");
-const outputFile = path.join(
+const defaultProjectsDir = path.join(sandboxRoot, "apps/projects");
+const defaultOutputFile = path.join(
 	sandboxRoot,
 	"packages/project-data/generated/project-data.json",
 );
 
-const getProjectNames = async () => {
+export const getProjectNames = async (projectsDir: string) => {
 	const entries = await readdir(projectsDir, { withFileTypes: true });
 
 	return entries
@@ -24,7 +25,10 @@ const getProjectNames = async () => {
 		.sort();
 };
 
-const readShowcaseFile = async (projectName: string) => {
+export const readShowcaseFile = async (
+	projectsDir: string,
+	projectName: string,
+) => {
 	const showcaseFilePath = path.join(
 		projectsDir,
 		projectName,
@@ -63,7 +67,7 @@ const readShowcaseFile = async (projectName: string) => {
 	return result.data;
 };
 
-const writeIfChanged = async (filePath: string, contents: string) => {
+export const writeIfChanged = async (filePath: string, contents: string) => {
 	const existingContents = await readFile(filePath, "utf8").catch(() => null);
 	if (existingContents === contents) return false;
 
@@ -72,15 +76,37 @@ const writeIfChanged = async (filePath: string, contents: string) => {
 	return true;
 };
 
-const generateProjectData = async () => {
-	const projectNames = await getProjectNames();
+export type GenerateProjectDataOptions = {
+	projectsDir: string;
+	outputFile: string;
+};
+
+export type GenerateProjectDataResult = {
+	readyCount: number;
+	totalCount: number;
+	didWrite: boolean;
+};
+
+/**
+ * Reads every project's showcase.json and writes the ready ones to
+ * `outputFile`. Throws a single Error listing every broken project, in which
+ * case nothing is written.
+ */
+export const generateProjectData = async ({
+	projectsDir,
+	outputFile,
+}: GenerateProjectDataOptions): Promise<GenerateProjectDataResult> => {
+	const projectNames = await getProjectNames(projectsDir);
 
 	const errors: string[] = [];
 	const readyProjects: projectDataSchemaBaseType[] = [];
 
 	for (const projectName of projectNames) {
 		try {
-			const { ready, ...projectData } = await readShowcaseFile(projectName);
+			const { ready, ...projectData } = await readShowcaseFile(
+				projectsDir,
+				projectName,
+			);
 			if (ready) readyProjects.push(projectData);
 		} catch (error) {
 			errors.push((error as Error).message);
@@ -88,10 +114,9 @@ const generateProjectData = async () => {
 	}
 
 	if (errors.length > 0) {
-		console.error(
+		throw new Error(
 			`Failed to generate project data (${errors.length} project(s) with errors):\n\n${errors.join("\n\n")}`,
 		);
-		process.exit(1);
 	}
 
 	const projectData = projectDataSchema.parse(readyProjects);
@@ -100,9 +125,35 @@ const generateProjectData = async () => {
 		`${JSON.stringify(projectData, null, "\t")}\n`,
 	);
 
-	console.log(
-		`${readyProjects.length} of ${projectNames.length} project(s) ready. ${didWrite ? "Wrote" : "No changes to"} ${path.relative(sandboxRoot, outputFile)}`,
-	);
+	return {
+		readyCount: readyProjects.length,
+		totalCount: projectNames.length,
+		didWrite,
+	};
 };
 
-await generateProjectData();
+// Only run the CLI when this file is executed directly (not when imported by tests).
+if (import.meta.main) {
+	const { values } = parseArgs({
+		options: {
+			"projects-dir": { type: "string" },
+			"output-file": { type: "string" },
+		},
+	});
+	const outputFile = values["output-file"] ?? defaultOutputFile;
+
+	try {
+		const { readyCount, totalCount, didWrite } = await generateProjectData({
+			projectsDir: values["projects-dir"] ?? defaultProjectsDir,
+			outputFile,
+		});
+		console.log(
+			`${readyCount} of ${totalCount} project(s) ready. ${didWrite ? "Wrote" : "No changes to"} ${path.relative(sandboxRoot, outputFile)}`,
+		);
+	} catch (error) {
+		// Set exitCode instead of calling process.exit so stderr fully flushes
+		// before the process ends; CI relies on the non-zero exit code.
+		console.error((error as Error).message);
+		process.exitCode = 1;
+	}
+}
