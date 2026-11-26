@@ -12,12 +12,16 @@
 		"format-and-lint:fix": "biome check . --write",
 		"test": "turbo run test",
 		"test-report": "turbo run test && turbo run report",
+		"test:scripts": "vitest run --config scripts/vitest.config.ts",
+		"test:scripts:coverage": "vitest run --config scripts/vitest.config.ts --coverage",
 		"generate:project-data": "node scripts/generate-project-data.ts"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.5.3",
 		"@engineering-sandbox/project-data": "workspace:*",
+		"@vitest/coverage-istanbul": "^4.1.10",
 		"turbo": "^2.10.4",
+		"vitest": "^4.1.10",
 		"zod": "^4.4.3"
 	},
 	"packageManager": "pnpm@11.15.1"
