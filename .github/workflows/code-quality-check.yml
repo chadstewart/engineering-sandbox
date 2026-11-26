@@ -14,9 +14,9 @@ jobs:
 
       # 2. Install pnpm tool
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
-          version: 9 # Specify your version or omit to use latest
+          version: 12 # Specify your version or omit to use latest
 
       # 3. Setup Node.js with built-in pnpm caching
       - name: Setup Node.js
