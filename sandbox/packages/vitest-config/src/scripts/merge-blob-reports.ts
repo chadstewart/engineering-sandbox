@@ -5,6 +5,9 @@ import { fileURLToPath } from "node:url";
 const workspaceRoot = fileURLToPath(new URL("../../../..", import.meta.url));
 const destinationDir = path.join(process.cwd(), "coverage/merged-blob");
 const workspaceDirs = ["apps", "packages"];
+// Tools the project uses but doesn't own. Their reports must never be merged,
+// even if the scan below is changed to look deeper into `apps/`.
+const excludedDirs = new Set(["3rd-party-apps"]);
 
 async function mergeBlobReports() {
 	await fs.rm(destinationDir, { recursive: true, force: true });
@@ -17,6 +20,10 @@ async function mergeBlobReports() {
 		const packageNames = await fs.readdir(workspacePath);
 
 		for (const packageName of packageNames) {
+			if (excludedDirs.has(packageName)) {
+				continue;
+			}
+
 			const blobDir = path.join(workspacePath, packageName, "coverage/blob");
 
 			let blobFiles: string[];

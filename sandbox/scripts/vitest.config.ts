@@ -14,6 +14,10 @@
  *   package and run its `test` script, if it ever got one).
  * - Adding a `vitest.config.ts` at the `sandbox/` root (running `vitest` from
  *   the root would then pick up `scripts/**\/*.test.ts`).
+ *
+ * Any root config like that must also exclude `**\/3rd-party-apps/**`. Apps in
+ * `apps/3rd-party-apps/` are tools the project uses, not code it owns, so
+ * their tests must never run in the suite or appear in coverage.
  */
 import { defineConfig } from "vitest/config";
 

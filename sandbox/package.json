@@ -10,8 +10,8 @@
 		"dev:update-project-data": "pnpm run generate:project-data && turbo run dev",
 		"format-and-lint": "biome check .",
 		"format-and-lint:fix": "biome check . --write",
-		"test": "turbo run test",
-		"test-report": "turbo run test && turbo run report",
+		"test": "turbo run test --filter=!./apps/3rd-party-apps/*",
+		"test-report": "turbo run test --filter=!./apps/3rd-party-apps/* && turbo run report",
 		"test:scripts": "vitest run --config scripts/vitest.config.ts",
 		"test:scripts:coverage": "vitest run --config scripts/vitest.config.ts --coverage",
 		"generate:project-data": "node scripts/generate-project-data.ts"
