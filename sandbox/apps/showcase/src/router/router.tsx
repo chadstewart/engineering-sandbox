@@ -2,6 +2,7 @@ import {
 	createRootRoute,
 	createRoute,
 	createRouter,
+	type RouterHistory,
 } from "@tanstack/react-router";
 import { MainLayout } from "@/components/templates/layout/main";
 import { PageLayout } from "@/components/templates/layout/page";
@@ -24,15 +25,19 @@ const routeTree = rootRoute.addChildren([
 	pageLayoutRoute.addChildren([homeRoute, aboutRoute, showcaseRoute]),
 ]);
 
-const router = createRouter({
-	routeTree,
-	defaultNotFoundComponent: notFoundRoute,
-});
+/**
+ * Creates the app's router. The app passes a browser history, and tests pass
+ * a memory history so they can start at any URL.
+ */
+export const createAppRouter = (history: RouterHistory) =>
+	createRouter({
+		routeTree,
+		history,
+		defaultNotFoundComponent: notFoundRoute,
+	});
 
 declare module "@tanstack/react-router" {
 	interface Register {
-		router: typeof router;
+		router: ReturnType<typeof createAppRouter>;
 	}
 }
-
-export default router;

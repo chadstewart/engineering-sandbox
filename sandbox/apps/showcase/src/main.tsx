@@ -2,8 +2,10 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles/index.css";
 import "@engineering-sandbox/tailwind-base/base.css";
-import { RouterProvider } from "@tanstack/react-router";
-import router from "@/router/router.tsx";
+import { createBrowserHistory, RouterProvider } from "@tanstack/react-router";
+import { createAppRouter } from "@/router/router.tsx";
+
+const router = createAppRouter(createBrowserHistory());
 
 const RouterWrapper = () => {
 	return <RouterProvider router={router} />;
