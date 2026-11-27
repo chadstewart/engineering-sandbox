@@ -15,6 +15,7 @@
   "dependencies": {
     "@engineering-sandbox/tailwind-base": "workspace:*",
     "@tailwindcss/vite": "^4.3.1",
+    "@tanstack/react-router": "^1.170.15",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "tailwindcss": "^4.3.1"

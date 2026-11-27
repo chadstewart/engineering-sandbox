@@ -1,6 +1,7 @@
 packages:
   - "apps/*"
   - "apps/projects/*"
+  - "apps/3rd-party-apps/*"
   - "packages/*"
 allowBuilds:
   '@parcel/watcher': true

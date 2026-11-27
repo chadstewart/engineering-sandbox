@@ -2,7 +2,7 @@
 @import "@engineering-sandbox/ui/storybook-globals.css";
 
 /* Import for Components from Primary Design System */
-@source "../../../packages/ui/src/components/**/*.{ts,tsx}";
+@source "../../../../packages/ui/src/components/**/*.{ts,tsx}";
 
 /* Import for Components from Projects */
-@source "../../../apps/showcase/src/components/**/*.{ts,tsx}";
+@source "../../../../apps/showcase/src/components/**/*.{ts,tsx}";

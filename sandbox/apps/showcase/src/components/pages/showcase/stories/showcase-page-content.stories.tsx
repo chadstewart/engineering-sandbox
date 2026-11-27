@@ -1,5 +1,5 @@
 import type { projectDataSchemaType } from "@engineering-sandbox/project-data/project-data-types";
-import { ShowcasePageContent } from "./showcase-page-content";
+import { ShowcasePageContent } from "../showcase-page-content";
 
 const storyConfig = {
 	title: "Showcase Project/Pages/Showcase",
