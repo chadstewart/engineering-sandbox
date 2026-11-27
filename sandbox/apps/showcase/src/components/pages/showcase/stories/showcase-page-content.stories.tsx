@@ -1,48 +1,60 @@
-import type { projectDataSchemaType } from "@engineering-sandbox/project-data/project-data-types";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import heroImage from "@/assets/hero.png";
 import { ShowcasePageContent } from "../showcase-page-content";
 
-const storyConfig = {
-	title: "Showcase Project/Pages/Showcase",
+const meta = {
+	component: ShowcasePageContent,
+	title: "Showcase/Pages/ShowcasePageContent",
+} satisfies Meta<typeof ShowcasePageContent>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+	args: {
+		projectData: [
+			{
+				id: 0,
+				title: "Engineering Sandbox",
+				subTitle: "This site",
+				imageLocation: heroImage,
+				description:
+					"A monorepo for exploring technology and product ideas, with a showcase of finished projects.",
+				liveAddress: "https://theengineeringsandbox.substack.com",
+				githubAddress: "https://www.github.com/chadstewart/engineering-sandbox",
+			},
+			{
+				id: 1,
+				title: "Design System",
+				subTitle: "Shared UI package",
+				imageLocation: heroImage,
+				description:
+					"Accessible React components built on Radix and Tailwind, shared across every app.",
+				githubAddress:
+					"https://www.github.com/chadstewart/engineering-sandbox/tree/main/sandbox/packages/ui",
+			},
+			{
+				id: 2,
+				title: "Project Data Generator",
+				description:
+					"A build script that validates each project's showcase.json and writes the data this page reads.",
+				githubAddress:
+					"https://www.github.com/chadstewart/engineering-sandbox/tree/main/sandbox/scripts",
+			},
+			{
+				id: 3,
+				title: "Newsletter",
+				subTitle: "Write-ups",
+				description:
+					"Notes on what was built in the sandbox, what worked and what didn't.",
+				liveAddress: "https://theengineeringsandbox.substack.com",
+				githubAddress: "https://www.github.com/chadstewart/engineering-sandbox",
+			},
+		],
+	},
 };
 
-const projectData: projectDataSchemaType = [
-	{
-		id: 1,
-		title: "Test Title",
-		subTitle: "Test Subtitle",
-		imageLocation: "Test Location",
-		description: "Test Desc",
-		githubAddress: "Test Git Addy",
-	},
-	{
-		id: 2,
-		title: "Test Title 2",
-		subTitle: "Test Subtitle 2",
-		imageLocation: "Test Location 2",
-		description: "Test Desc 2",
-		githubAddress: "Test Git Addy 2",
-	},
-	{
-		id: 3,
-		title: "Test Title 3",
-		subTitle: "Test Subtitle 3",
-		imageLocation: "Test Location 3",
-		liveAddress: "Test Live Addy",
-		description: "Test Desc 3",
-		githubAddress: "Test Git Addy 3",
-	},
-	{
-		id: 4,
-		title: "Test Title 4",
-		subTitle: "Test Subtitle 4",
-		imageLocation: "Test Location 4",
-		description: "Test Desc 4",
-		githubAddress: "Test Git Addy 4",
-	},
-];
-
-export default storyConfig;
-
-export const ShowcaseStory = () => (
-	<ShowcasePageContent projectData={projectData} />
-);
+export const Empty: Story = {
+	args: { projectData: [] },
+};
