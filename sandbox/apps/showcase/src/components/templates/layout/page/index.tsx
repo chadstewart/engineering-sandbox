@@ -1,7 +1,10 @@
-import { Outlet } from "@tanstack/react-router";
+import { Outlet, useLocation } from "@tanstack/react-router";
 
 export const PageLayout = () => {
-	const pageName = document.location.href.split("/")[3];
+	// Read the path from the router, so the header updates on client-side
+	// navigation.
+	const pathname = useLocation({ select: (location) => location.pathname });
+	const pageName = pathname.split("/")[1];
 
 	return (
 		<div className="px-2 w-full">

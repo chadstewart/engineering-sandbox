@@ -1,23 +1,20 @@
-import { screen } from "@testing-library/react";
+import { act, screen } from "@testing-library/react";
 import { renderWithRouter } from "@tests/utils/render-with-router";
-import { afterEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import { PageLayout } from "..";
 
-// PageLayout reads the page name from `document.location.href`, so set the
-// real URL before rendering. The router only fills the <Outlet>.
 const renderAt = async (path: string) => {
-	window.history.pushState({}, "", path);
-	renderWithRouter(<PageLayout />, { outlet: <p>Page content</p> });
+	const result = renderWithRouter(<PageLayout />, {
+		initialEntries: [path],
+		outlet: <p>Page content</p>,
+	});
 	await screen.findByText("Page content");
+	return result;
 };
 
 const header = () => screen.getByRole("heading", { level: 2 });
 
 describe("PageLayout", () => {
-	afterEach(() => {
-		window.history.pushState({}, "", "/");
-	});
-
 	it("shows Home when there's no first path segment", async () => {
 		await renderAt("/");
 
@@ -47,5 +44,14 @@ describe("PageLayout", () => {
 		await renderAt("/about");
 
 		expect(screen.getByRole("main")).toHaveTextContent("Page content");
+	});
+
+	it("updates the header when the router navigates", async () => {
+		const { router } = await renderAt("/about");
+		expect(header()).toHaveTextContent(/^about$/);
+
+		await act(() => router.navigate({ to: "/showcase" }));
+
+		expect(header()).toHaveTextContent(/^showcase$/);
 	});
 });
