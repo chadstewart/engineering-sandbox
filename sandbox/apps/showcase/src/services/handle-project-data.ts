@@ -1,22 +1,24 @@
 import jsonFileData from "@engineering-sandbox/project-data/project-data.json";
-import { projectDataSchema } from "@engineering-sandbox/project-data/project-data-types";
+import {
+	projectDataSchema,
+	type projectDataSchemaType,
+} from "@engineering-sandbox/project-data/project-data-types";
 import * as zod from "zod/mini";
 
 export const handleProjectData = () => {
 	return parseProjectData(jsonFileData);
 };
 
-const parseProjectData = (dataFromJsonFile: unknown) => {
-	let counter = 0;
-	let result = [];
-
+/**
+ * Validates project data and gives each project a sequential id starting at
+ * 0. Returns `[]` and logs the error when the data is invalid.
+ */
+export const parseProjectData = (
+	dataFromJsonFile: unknown,
+): projectDataSchemaType => {
 	try {
 		const parsedData = zod.parse(projectDataSchema, dataFromJsonFile);
-		const mappedArray = parsedData.map((entity) => {
-			return { ...entity, id: counter++ };
-		});
-		result = mappedArray;
-		return result;
+		return parsedData.map((entity, id) => ({ ...entity, id }));
 	} catch (error) {
 		handleParseProjectDataError(error);
 	}
@@ -24,6 +26,9 @@ const parseProjectData = (dataFromJsonFile: unknown) => {
 	return [];
 };
 
+export const PARSE_PROJECT_DATA_ERROR_MESSAGE =
+	"Project data is invalid, so the Showcase page will show no projects.";
+
 const handleParseProjectDataError = (error: unknown) => {
-	console.log("Fuck... ", error);
+	console.error(PARSE_PROJECT_DATA_ERROR_MESSAGE, error);
 };
