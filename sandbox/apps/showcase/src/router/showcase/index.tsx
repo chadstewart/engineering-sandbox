@@ -1,8 +1,8 @@
 import { createRoute, lazyRouteComponent } from "@tanstack/react-router";
-import { rootRoute } from "../router";
+import { pageLayoutRoute } from "../layout-routes";
 
 export const showcaseRoute = createRoute({
-	getParentRoute: () => rootRoute,
+	getParentRoute: () => pageLayoutRoute,
 	path: "/showcase",
 	component: lazyRouteComponent(
 		() => import("@/components/pages/showcase"),
