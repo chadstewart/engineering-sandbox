@@ -4,6 +4,7 @@
 	"extends": "@engineering-sandbox/tsconfig-base/src/tsconfig.base.json",
 	"references": [
 		{ "path": "./tsconfig.app.json" },
-		{ "path": "./tsconfig.node.json" }
+		{ "path": "./tsconfig.node.json" },
+		{ "path": "./tsconfig.test.json" }
 	]
 }
