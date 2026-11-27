@@ -51,7 +51,7 @@ export const ShowcaseCard = ({
 				rel="noopener noreferrer"
 				target="_blank"
 			>
-				<Icon Icon={IoLogoGithub} iconAlt="Engineering Sandbox GitHub Repo" />
+				<Icon Icon={IoLogoGithub} iconAlt={`GitHub repo for ${title}`} />
 
 				<Icon
 					Icon={RiExternalLinkLine}
