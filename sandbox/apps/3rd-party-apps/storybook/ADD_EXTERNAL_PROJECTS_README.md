@@ -1,9 +1,9 @@
 # Rendering External Projects in Storybook
 
-This Storybook instance lives in `apps/storybook` but renders stories from
+This Storybook instance lives in `apps/3rd-party-apps/storybook` but renders stories from
 other packages in the monorepo (currently `packages/ui`, the primary design
 system, and `apps/showcase`). Because those components live outside
-`apps/storybook`, Tailwind v4's automatic content detection doesn't pick them
+`apps/3rd-party-apps/storybook`, Tailwind v4's automatic content detection doesn't pick them
 up by default, and their classes get stripped from the generated CSS. This
 document describes how that's wired up, and what to do when adding another
 external project.
@@ -12,7 +12,7 @@ external project.
 
 Tailwind v4 scans source files for class names starting from wherever its
 CSS entry point is imported. Storybook's entry point is
-[`preview.tsx`](./preview.tsx), which lives inside `apps/storybook`. Tailwind
+[`preview.tsx`](./preview.tsx), which lives inside `apps/3rd-party-apps/storybook`. Tailwind
 has no reason to look inside sibling packages/apps unless it's told to, so
 any component imported from `packages/ui` or `apps/showcase` renders in
 Storybook with unstyled (or partially styled) markup, even though the same
@@ -32,17 +32,17 @@ Fixing this requires two things working together:
 
 [`external-projects.css`](./external-projects.css) is the single place that
 tells Tailwind about styles and source files living outside
-`apps/storybook`:
+`apps/3rd-party-apps/storybook`:
 
 ```css
 /* Base Styles from Primary Design System */
 @import "@engineering-sandbox/ui/storybook-globals.css";
 
 /* Import for Components from Primary Design System */
-@source "../../../packages/ui/src/components/**/*.{ts,tsx}";
+@source "../../../../packages/ui/src/components/**/*.{ts,tsx}";
 
 /* Import for Components from Projects */
-@source "../../../apps/showcase/src/components/**/*.{ts,tsx}";
+@source "../../../../apps/showcase/src/components/**/*.{ts,tsx}";
 ```
 
 - `@import` pulls in the design system's base Tailwind layer (theme tokens,
@@ -52,7 +52,7 @@ tells Tailwind about styles and source files living outside
   CSS variables and `@theme` values they depend on (colors, radii, etc.)
   won't exist.
 - `@source` tells Tailwind's scanner to also look at that path for class
-  names, in addition to whatever `apps/storybook` already scans. **Use a
+  names, in addition to whatever `apps/3rd-party-apps/storybook` already scans. **Use a
   relative filesystem path here, not a package specifier.** An earlier
   attempt used `@source "@engineering-sandbox/ui/src/**/*.{ts,tsx}"`, which
   did not reliably resolve — a plain relative path from `.storybook/` up
@@ -116,7 +116,7 @@ For Storybook to find and build stories from an external project at all
 (separately from the styling problem above), it needs:
 
 - The project listed as a workspace `devDependency` in
-  `apps/storybook/package.json` (e.g. `"@engineering-sandbox/showcase":
+  `apps/3rd-party-apps/storybook/package.json` (e.g. `"@engineering-sandbox/showcase":
   "workspace:*"`), so pnpm links it and Vite can resolve imports from it.
 - A glob entry in the `stories` array of [`main.ts`](./main.ts) pointing at
   that project's `*.stories.@(js|jsx|mjs|ts|tsx)` files.
@@ -129,9 +129,9 @@ For Storybook to find and build stories from an external project at all
    Point CSS/style exports used by Storybook at source files, not built
    `dist` output.
 2. Add the package as a `devDependency` (`workspace:*`) of
-   `apps/storybook`.
+   `apps/3rd-party-apps/storybook`.
 3. Add a `stories` glob for the package in `.storybook/main.ts`.
-4. Add an `@source "../../../<path>/src/**/*.{ts,tsx}"` line to
+4. Add an `@source "../../../../<path>/src/**/*.{ts,tsx}"` line to
    `external-projects.css`, using a relative path (not a package
    specifier), pointing at the package's component source.
 5. If the package has its own base styles/theme (colors, tokens, etc.) that

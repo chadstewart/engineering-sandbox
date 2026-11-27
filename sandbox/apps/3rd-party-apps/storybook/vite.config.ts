@@ -16,6 +16,13 @@ export default defineConfig({
     react(),
     tailwindcss()
   ],
+  resolve: {
+    alias: {
+      // Showcase components import from `@/...`. `packages/ui` doesn't use
+      // this alias, so pointing it at showcase doesn't clash with anything.
+      '@': path.resolve(dirname, '../../showcase/src')
+    }
+  },
   test: {
     projects: [{
       extends: true,
