@@ -23,7 +23,7 @@ export const AboutPageContent = () => (
 					className="flex w-48 justify-between"
 					href="https://www.github.com/chadstewart/engineering-sandbox"
 					target="_blank"
-					rel="noopener"
+					rel="noopener noreferrer"
 				>
 					<div className="flex gap-2">
 						<Icon
@@ -41,7 +41,7 @@ export const AboutPageContent = () => (
 					className="flex w-48 justify-between"
 					href="https://www.linkedin.com/in/ChadRStewart"
 					target="_blank"
-					rel="noopener"
+					rel="noopener noreferrer"
 				>
 					<div className="flex gap-2">
 						<Icon Icon={IoLogoLinkedin} iconAlt="Chad's LinkedIn" />
@@ -56,7 +56,7 @@ export const AboutPageContent = () => (
 					className="flex w-48 justify-between"
 					href="https://www.twitter.com/Chad_R_Stewart"
 					target="_blank"
-					rel="noopener"
+					rel="noopener noreferrer"
 				>
 					<div className="flex gap-2">
 						<Icon Icon={RiTwitterXFill} iconAlt="Chad's Twitter / X" />
