@@ -1,0 +1,21 @@
+{
+	"$schema": "https://json.schemastore.org/tsconfig",
+	"extends": "./tsconfig.app.json",
+	"compilerOptions": {
+		"tsBuildInfoFile": "./node_modules/.tmp/tsconfig.stories.tsbuildinfo",
+		"paths": {
+			// Mirrors showcase's tsconfig.app.json, re-based to this folder.
+			"@/*": ["../../showcase/src/*"],
+			"@engineering-sandbox/ui/*": ["../../../packages/ui/src/*"],
+			// Point at the .d.ts file, not the package folder. The package only
+			// declares its types through `exports`, which `paths` ignores, and a
+			// folder mapping silently falls back to another copy.
+			"@storybook/react-vite": [
+				"./node_modules/@storybook/react-vite/dist/index.d.ts"
+			]
+		}
+	},
+	// Type-checks the stories of projects Storybook renders. Showcase's
+	// tsconfig.json references this file, so showcase's `tsc -b` runs it.
+	"include": ["../../showcase/src/**/stories/*"]
+}

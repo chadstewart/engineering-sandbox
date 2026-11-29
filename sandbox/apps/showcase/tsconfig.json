@@ -5,6 +5,9 @@
 	"references": [
 		{ "path": "./tsconfig.app.json" },
 		{ "path": "./tsconfig.node.json" },
-		{ "path": "./tsconfig.test.json" }
+		{ "path": "./tsconfig.test.json" },
+		// Stories are type-checked against Storybook's own install, so showcase
+		// doesn't need Storybook as a dependency.
+		{ "path": "../3rd-party-apps/storybook/tsconfig.stories.json" }
 	]
 }
