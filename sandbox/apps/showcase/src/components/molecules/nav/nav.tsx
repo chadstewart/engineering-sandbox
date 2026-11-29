@@ -6,9 +6,9 @@ import {
 } from "@engineering-sandbox/ui/components/accordion.tsx";
 import { cn } from "@engineering-sandbox/ui/lib/utils";
 import { Fragment } from "react";
-import { NavItem } from "@/components/atoms/nav-item/nav-item";
-import { NavItemDropdown } from "@/components/atoms/nav-item-dropdown/nav-item-dropdown";
-import type { NavItemProps } from "@/lib/types/nav-item-props";
+import type { NavItemProps } from "../../../lib/types/nav-item-props";
+import { NavItem } from "../../atoms/nav-item/nav-item";
+import { NavItemDropdown } from "../../atoms/nav-item-dropdown/nav-item-dropdown";
 
 interface NavProps {
 	navItems: NavItemProps[];

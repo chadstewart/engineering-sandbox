@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { IoHomeSharp } from "react-icons/io5";
 import { RiCodeSSlashLine, RiGalleryView } from "react-icons/ri";
-import useMainNav from "@/lib/hooks/use-main-nav";
+import useMainNav from "../../../../lib/hooks/use-main-nav";
 import { Nav } from "../nav";
 
 const meta = {

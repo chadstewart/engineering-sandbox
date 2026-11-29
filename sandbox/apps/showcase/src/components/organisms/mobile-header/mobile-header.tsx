@@ -5,8 +5,8 @@ import {
 	SheetTrigger,
 } from "@engineering-sandbox/ui/components/sheet.tsx";
 import { IoMdMenu } from "react-icons/io";
-import Icon from "@/components/atoms/icon/icon";
-import { Logo } from "@/components/molecules/logo/logo";
+import Icon from "../../atoms/icon/icon";
+import { Logo } from "../../molecules/logo/logo";
 import { SidebarContentWrapper } from "../../molecules/sidebar-content/sidebar-content-wrapper";
 
 const MobileHeader = () => {

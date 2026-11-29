@@ -1,5 +1,5 @@
-import { NotFoundContent } from "@/components/pages/not-found/not-found-page-content.tsx";
-import { updateTitle } from "@/lib/util/update-title";
+import { updateTitle } from "../../../lib/util/update-title";
+import { NotFoundContent } from "./not-found-page-content.tsx";
 
 const NotFound = () => {
 	updateTitle("404 | Not Found");

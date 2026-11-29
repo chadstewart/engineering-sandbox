@@ -1,5 +1,5 @@
-import { HomePageContent } from "@/components/pages/home/home-page-content";
-import { updateTitle } from "@/lib/util/update-title";
+import { updateTitle } from "../../../lib/util/update-title";
+import { HomePageContent } from "./home-page-content";
 
 export const HomePage = () => {
 	updateTitle("Home");

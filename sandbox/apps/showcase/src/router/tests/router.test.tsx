@@ -17,7 +17,7 @@ const projects: projectDataSchemaType = [
 
 // The generated data depends on the last build, so give the Showcase page
 // known data.
-vi.mock("@/services/handle-project-data", () => ({
+vi.mock("../../services/handle-project-data", () => ({
 	handleProjectData: () => projects,
 }));
 

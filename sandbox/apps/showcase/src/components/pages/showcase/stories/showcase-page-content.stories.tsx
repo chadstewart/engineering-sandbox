@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import heroImage from "@/assets/hero.png";
+import heroImage from "../../../../assets/hero.png";
 import { ShowcasePageContent } from "../showcase-page-content";
 
 const meta = {

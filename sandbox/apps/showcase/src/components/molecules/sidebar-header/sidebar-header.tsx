@@ -1,4 +1,4 @@
-import { Logo } from "@/components/molecules/logo/logo";
+import { Logo } from "../logo/logo";
 
 export const SidebarHeader = () => {
 	return (
