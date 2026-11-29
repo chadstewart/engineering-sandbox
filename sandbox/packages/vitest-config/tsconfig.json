@@ -12,6 +12,7 @@
 		"moduleResolution": "NodeNext",
 		"noUncheckedIndexedAccess": true,
 		"resolveJsonModule": true,
+		"rewriteRelativeImportExtensions": true,
 		"skipLibCheck": true,
 		"types": ["node"],
 		"strict": true,

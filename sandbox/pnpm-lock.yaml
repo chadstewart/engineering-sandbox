@@ -192,9 +192,15 @@ catalogs:
     '@testing-library/react':
       specifier: ^16.3.3
       version: 16.3.3
+    '@testing-library/user-event':
+      specifier: ^14.6.13
+      version: 14.6.13
     '@vitest/coverage-istanbul':
       specifier: ^5.1.2
       version: 5.1.2
+    jsdom:
+      specifier: ^31.0.1
+      version: 31.0.1
     vitest:
       specifier: ^5.1.2
       version: 5.1.2
@@ -458,12 +464,27 @@ importers:
       '@tailwindcss/cli':
         specifier: ^4.3.1
         version: 4.3.1
+      '@testing-library/dom':
+        specifier: catalog:testing
+        version: 10.4.2
+      '@testing-library/react':
+        specifier: catalog:testing
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+      '@testing-library/user-event':
+        specifier: catalog:testing
+        version: 14.6.13(@testing-library/dom@10.4.2)
+      '@types/node':
+        specifier: ^24.13.1
+        version: 24.13.1
       '@types/react':
         specifier: ^19.2.17
         version: 19.2.17
       '@types/react-dom':
         specifier: ^19.2.3
         version: 19.2.3(@types/react@19.2.17)
+      jsdom:
+        specifier: catalog:testing
+        version: 31.0.1
       storybook:
         specifier: ^10.6.9
         version: 10.6.9(@types/react@19.2.17)(prettier@3.8.4)(react@19.2.7)
@@ -474,7 +495,7 @@ importers:
         specifier: 7.0.2
         version: 7.0.2
       vitest:
-        specifier: ^5.1.2
+        specifier: catalog:testing
         version: 5.1.2(@types/node@24.13.1)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-istanbul@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1)(vite@8.0.16(@types/node@24.13.1)(esbuild@0.28.2)(jiti@2.7.0))
 
   packages/vitest-config:
