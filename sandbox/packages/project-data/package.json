@@ -4,6 +4,7 @@
 	"description": "",
 	"main": "index.js",
 	"scripts": {
+		"check-types": "tsc --noEmit",
 		"test": "vitest run",
 		"test:watch": "vitest --watch"
 	},
@@ -19,7 +20,9 @@
 		"zod": "^4.4.3"
 	},
 	"devDependencies": {
+		"@engineering-sandbox/tsconfig-base": "workspace:*",
 		"@engineering-sandbox/vitest-config": "workspace:*",
+		"typescript": "7.0.2",
 		"vitest": "catalog:testing"
 	}
 }
