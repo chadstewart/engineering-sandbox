@@ -10,9 +10,12 @@
 			"@engineering-sandbox/ui/*": ["../../packages/ui/src/*"]
 		}
 	},
-	// Tests and stories are left out of tsconfig.app.json so test-only types
-	// never leak into the app. `tests/setup.ts` is included so its
+	// Tests are left out of tsconfig.app.json so test-only types never leak
+	// into the app. `tests/setup.ts` is included so its
 	// `@testing-library/jest-dom/vitest` import adds the DOM matchers.
-	"include": ["src/**/tests/*", "src/**/stories/*", "tests"],
+	// Stories are type-checked by
+	// ../3rd-party-apps/storybook/tsconfig.stories.json, which tsconfig.json
+	// references.
+	"include": ["src/**/tests/*", "tests"],
 	"exclude": []
 }

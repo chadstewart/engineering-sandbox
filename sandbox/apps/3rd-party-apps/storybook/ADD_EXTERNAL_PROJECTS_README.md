@@ -121,6 +121,31 @@ For Storybook to find and build stories from an external project at all
 - A glob entry in the `stories` array of [`main.ts`](./main.ts) pointing at
   that project's `*.stories.@(js|jsx|mjs|ts|tsx)` files.
 
+### 5. Type-checking stories with `tsconfig.stories.json`
+
+External projects don't list `@storybook/react-vite` or `storybook` as
+dependencies. Their stories are type-checked against this app's install
+instead, through [`tsconfig.stories.json`](./tsconfig.stories.json):
+
+- `include` lists each project's `stories/` folder.
+- `paths` re-bases each project's own aliases (e.g. `@/*`) to this folder,
+  and maps `@storybook/react-vite` to this app's copy.
+- Each project's `tsconfig.json` references `tsconfig.stories.json`, so the
+  project's own `tsc -b` runs the check with its own TypeScript version, and
+  VS Code finds a project for the story files.
+
+The `@storybook/react-vite` mapping points at
+`./node_modules/@storybook/react-vite/dist/index.d.ts`, not the package
+folder. The package declares its types only through `exports`, which
+TypeScript ignores when a `paths` entry points at a folder, so a folder
+mapping silently resolves some other copy instead. If a Storybook upgrade
+moves that file, the check fails with "cannot find module"; update the path
+here.
+
+`tsconfig.stories.json` isn't one of the project's own files, so Turbo may
+not invalidate the project's cached build when only this file changes. Run
+`pnpm build --force` after editing it.
+
 ## Checklist: adding a new external project
 
 1. In the target package's `package.json`, add an `exports` entry for
@@ -137,6 +162,15 @@ For Storybook to find and build stories from an external project at all
 5. If the package has its own base styles/theme (colors, tokens, etc.) that
    aren't already pulled in transitively, add an `@import` for its CSS
    entry point above the `@source` lines.
-6. Restart the Storybook dev server (Tailwind's `@source`/`@import`
+6. To type-check the package's stories, in
+   [`tsconfig.stories.json`](./tsconfig.stories.json):
+   - add the package's `stories/` glob to `include`
+   - add the package's own `paths` aliases, re-based to this folder, if it
+     has any
+
+   Then add `{ "path": "<relative path>/apps/3rd-party-apps/storybook/tsconfig.stories.json" }`
+   to the `references` in the package's own `tsconfig.json`. Don't add
+   Storybook packages to the package's dependencies.
+7. Restart the Storybook dev server (Tailwind's `@source`/`@import`
    resolution is picked up at startup, not always hot-reloaded reliably
    mid-session).
