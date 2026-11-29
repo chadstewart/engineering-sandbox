@@ -10,6 +10,9 @@
 			"cache": false,
 			"persistent": true
 		},
+		"check-types": {
+			"outputs": []
+		},
 		"test": {
 			"dependsOn": ["@engineering-sandbox/vitest-config#build"],
 			"outputs": ["coverage/blob/**"]
@@ -28,6 +31,10 @@
 			"dependsOn": ["//#generate:project-data"],
 			"cache": false,
 			"persistent": true
+		},
+		"@engineering-sandbox/showcase#check-types": {
+			"dependsOn": ["//#generate:project-data"],
+			"outputs": []
 		},
 		"@engineering-sandbox/showcase#test": {
 			"dependsOn": [

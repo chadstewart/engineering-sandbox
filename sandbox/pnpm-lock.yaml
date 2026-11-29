@@ -401,9 +401,15 @@ importers:
         specifier: ^4.4.3
         version: 4.4.3
     devDependencies:
+      '@engineering-sandbox/tsconfig-base':
+        specifier: workspace:*
+        version: link:../tsconfig-base
       '@engineering-sandbox/vitest-config':
         specifier: workspace:*
         version: link:../vitest-config
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
       vitest:
         specifier: catalog:testing
         version: 5.1.2(@types/node@24.13.1)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-istanbul@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1)(vite@8.0.16(@types/node@24.13.1)(esbuild@0.28.2)(jiti@2.7.0))

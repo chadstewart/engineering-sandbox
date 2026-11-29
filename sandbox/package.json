@@ -6,6 +6,7 @@
 	"scripts": {
 		"clear-deps": "pnpm clean",
 		"build": "pnpm run generate:project-data && turbo run build",
+		"check-types": "turbo run check-types --filter=!./apps/3rd-party-apps/*",
 		"dev": "turbo run dev",
 		"dev:update-project-data": "pnpm run generate:project-data && turbo run dev",
 		"format-and-lint": "biome check .",
@@ -14,7 +15,8 @@
 		"test-report": "turbo run test --filter=!./apps/3rd-party-apps/* && turbo run report",
 		"test:scripts": "vitest run --config scripts/vitest.config.ts",
 		"test:scripts:coverage": "vitest run --config scripts/vitest.config.ts --coverage",
-		"generate:project-data": "node scripts/generate-project-data.ts"
+		"generate:project-data": "node scripts/generate-project-data.ts",
+		"verify": "pnpm run format-and-lint && pnpm run check-types && pnpm run test"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.5.3",
