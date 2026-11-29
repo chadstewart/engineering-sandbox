@@ -1,10 +1,10 @@
 import path from "node:path";
-import { sharedConfig } from "@engineering-sandbox/vitest-config";
+import { reactConfig } from "@engineering-sandbox/vitest-config/react";
 import { defineConfig, mergeConfig } from "vitest/config";
 import viteConfig from "./vite.config";
 
 export default mergeConfig(
-	mergeConfig(viteConfig, sharedConfig),
+	mergeConfig(viteConfig, reactConfig),
 	defineConfig({
 		resolve: {
 			alias: {
@@ -13,16 +13,9 @@ export default mergeConfig(
 			},
 		},
 		test: {
-			environment: "jsdom",
 			setupFiles: ["./tests/setup.ts"],
 			coverage: {
-				include: ["src/**/*.{ts,tsx}"],
-				exclude: [
-					"src/**/tests/**",
-					"src/**/stories/**",
-					"src/lib/types/**",
-					"src/main.tsx",
-				],
+				exclude: ["src/lib/types/**", "src/main.tsx"],
 			},
 		},
 	}),

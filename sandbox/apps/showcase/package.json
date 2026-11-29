@@ -30,18 +30,17 @@
 	"devDependencies": {
 		"@engineering-sandbox/vitest-config": "workspace:*",
 		"@tanstack/router-plugin": "^1.168.18",
-		"@testing-library/dom": "^10.4.2",
-		"@testing-library/jest-dom": "^8.0.0",
-		"@testing-library/react": "^16.3.3",
-		"@testing-library/user-event": "^14.6.13",
+		"@testing-library/dom": "catalog:testing",
+		"@testing-library/react": "catalog:testing",
+		"@testing-library/user-event": "catalog:testing",
 		"@types/node": "^24.12.3",
 		"@types/react": "^19.2.14",
 		"@types/react-dom": "^19.2.3",
 		"@vitejs/plugin-react": "^6.0.1",
 		"globals": "^17.6.0",
-		"jsdom": "^31.0.1",
+		"jsdom": "catalog:testing",
 		"typescript": "~7.0.2",
 		"vite": "^8.0.12",
-		"vitest": "^5.1.2"
+		"vitest": "catalog:testing"
 	}
 }
