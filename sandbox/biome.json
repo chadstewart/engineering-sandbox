@@ -9,7 +9,7 @@
 			"!**/build",
 			"!**/coverage",
 			"!**/node_modules",
-			"!apps/storybook",
+			"!apps/3rd-party-apps",
 			"!packages/ui/src/globals.css"
 		]
 	},
