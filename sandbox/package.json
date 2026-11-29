@@ -19,9 +19,9 @@
 	"devDependencies": {
 		"@biomejs/biome": "2.5.3",
 		"@engineering-sandbox/project-data": "workspace:*",
-		"@vitest/coverage-istanbul": "^5.1.2",
+		"@vitest/coverage-istanbul": "catalog:testing",
 		"turbo": "^2.10.4",
-		"vitest": "^5.1.2",
+		"vitest": "catalog:testing",
 		"zod": "^4.4.3"
 	},
 	"packageManager": "pnpm@12.23.0"
