@@ -20,6 +20,6 @@
 	},
 	"devDependencies": {
 		"@engineering-sandbox/vitest-config": "workspace:*",
-		"vitest": "^5.1.2"
+		"vitest": "catalog:testing"
 	}
 }

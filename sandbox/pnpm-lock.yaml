@@ -181,6 +181,24 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+catalogs:
+  testing:
+    '@testing-library/dom':
+      specifier: ^10.4.2
+      version: 10.4.2
+    '@testing-library/jest-dom':
+      specifier: ^8.0.0
+      version: 8.0.0
+    '@testing-library/react':
+      specifier: ^16.3.3
+      version: 16.3.3
+    '@vitest/coverage-istanbul':
+      specifier: ^5.1.2
+      version: 5.1.2
+    vitest:
+      specifier: ^5.1.2
+      version: 5.1.2
+
 importers:
 
   .:
@@ -192,13 +210,13 @@ importers:
         specifier: workspace:*
         version: link:packages/project-data
       '@vitest/coverage-istanbul':
-        specifier: ^5.1.2
+        specifier: catalog:testing
         version: 5.1.2(vitest@5.1.2)
       turbo:
         specifier: ^2.10.4
         version: 2.10.4
       vitest:
-        specifier: ^5.1.2
+        specifier: catalog:testing
         version: 5.1.2(@types/node@24.13.1)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-istanbul@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1)(vite@8.0.16(@types/node@24.13.1)(esbuild@0.28.2)(jiti@2.7.0))
       zod:
         specifier: ^4.4.3
@@ -384,7 +402,7 @@ importers:
         specifier: workspace:*
         version: link:../vitest-config
       vitest:
-        specifier: ^5.1.2
+        specifier: catalog:testing
         version: 5.1.2(@types/node@24.13.1)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-istanbul@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1)(vite@8.0.16(@types/node@24.13.1)(esbuild@0.28.2)(jiti@2.7.0))
 
   packages/tailwind-base:
@@ -460,18 +478,34 @@ importers:
         version: 5.1.2(@types/node@24.13.1)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-istanbul@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1)(vite@8.0.16(@types/node@24.13.1)(esbuild@0.28.2)(jiti@2.7.0))
 
   packages/vitest-config:
+    dependencies:
+      '@testing-library/jest-dom':
+        specifier: catalog:testing
+        version: 8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.2)
     devDependencies:
+      '@testing-library/dom':
+        specifier: catalog:testing
+        version: 10.4.2
+      '@testing-library/react':
+        specifier: catalog:testing
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.2.3(@types/react@19.2.17))(@types/react@19.2.17)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       '@types/node':
         specifier: ^24.13.1
         version: 24.13.1
       '@vitest/coverage-istanbul':
-        specifier: ^5.1.2
+        specifier: catalog:testing
         version: 5.1.2(vitest@5.1.2)
+      react:
+        specifier: ^19.2.7
+        version: 19.2.7
+      react-dom:
+        specifier: ^19.2.7
+        version: 19.2.7(react@19.2.7)
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
       vitest:
-        specifier: ^5.1.2
+        specifier: catalog:testing
         version: 5.1.2(@types/node@24.13.1)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-istanbul@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1)(vite@8.0.16(@types/node@24.13.1)(esbuild@0.28.2)(jiti@2.7.0))
 
 packages:
