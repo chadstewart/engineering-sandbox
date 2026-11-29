@@ -3,7 +3,11 @@
 	"extends": "./tsconfig.app.json",
 	"compilerOptions": {
 		"tsBuildInfoFile": "./node_modules/.tmp/tsconfig.test.tsbuildinfo",
-		"types": ["vite/client", "node"],
+		"types": [
+			"vite/client",
+			"node",
+			"@engineering-sandbox/vitest-config/types/react"
+		],
 		"paths": {
 			"@/*": ["./src/*"],
 			"@tests/*": ["./tests/*"],
@@ -11,8 +15,8 @@
 		}
 	},
 	// Tests are left out of tsconfig.app.json so test-only types never leak
-	// into the app. `tests/setup.ts` is included so its
-	// `@testing-library/jest-dom/vitest` import adds the DOM matchers.
+	// into the app. The jest-dom matcher types come from the shared preset's
+	// types entry above. `tests` is included so the setup file is type-checked.
 	// Stories are type-checked by
 	// ../3rd-party-apps/storybook/tsconfig.stories.json, which tsconfig.json
 	// references.
