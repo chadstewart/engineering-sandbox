@@ -16,7 +16,7 @@
  */
 import { fileURLToPath } from "node:url";
 import { mergeConfig } from "vitest/config";
-import { sharedConfig } from "./shared-configs.js";
+import { sharedConfig } from "./shared-configs.ts";
 
 export const reactConfig = mergeConfig(sharedConfig, {
 	test: {

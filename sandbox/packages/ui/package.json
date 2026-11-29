@@ -19,7 +19,7 @@
 	"scripts": {
 		"build:styles": "tailwindcss -i ./src/styles/globals.css -o ./dist/styles/globals.css",
 		"build:components": "tsc",
-		"check-types": "tsc --noEmit",
+		"check-types": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json",
 		"dev:styles": "tailwindcss -i ./src/styles/globals.css -o ./dist/styles/globals.css --watch",
 		"dev:components": "tsc --watch",
 		"test": "vitest run",
@@ -42,11 +42,16 @@
 		"@engineering-sandbox/vitest-config": "workspace:*",
 		"@storybook/nextjs-vite": "^10.6.9",
 		"@tailwindcss/cli": "^4.3.1",
+		"@testing-library/dom": "catalog:testing",
+		"@testing-library/react": "catalog:testing",
+		"@testing-library/user-event": "catalog:testing",
+		"@types/node": "^24.13.1",
 		"@types/react": "^19.2.17",
 		"@types/react-dom": "^19.2.3",
+		"jsdom": "catalog:testing",
 		"storybook": "^10.6.9",
 		"tailwindcss": "^4.3.1",
 		"typescript": "7.0.2",
-		"vitest": "^5.1.2"
+		"vitest": "catalog:testing"
 	}
 }

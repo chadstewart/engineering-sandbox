@@ -1,0 +1,14 @@
+{
+	"$schema": "https://json.schemastore.org/tsconfig",
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"noEmit": true,
+		"rootDir": ".",
+		"types": ["node", "@engineering-sandbox/vitest-config/types/react"]
+	},
+	// Tests are left out of tsconfig.json so they never reach `dist/`. This
+	// config type-checks them, with the jest-dom matcher types from the shared
+	// preset.
+	"include": ["src/**/tests/*", "tests"],
+	"exclude": []
+}

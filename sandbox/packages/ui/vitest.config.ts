@@ -1,3 +1,1 @@
-import { sharedConfig } from "@engineering-sandbox/vitest-config";
-
-export default sharedConfig;
+export { reactConfig as default } from "@engineering-sandbox/vitest-config/react";
