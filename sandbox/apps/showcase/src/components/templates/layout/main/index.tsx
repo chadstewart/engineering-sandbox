@@ -1,11 +1,11 @@
 import { Outlet } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
-import { Footer } from "@/components/organisms/footer/footer";
-import ResponsiveComponent from "@/components/particles/responsive-component";
+import { Footer } from "../../../organisms/footer/footer";
+import ResponsiveComponent from "../../../particles/responsive-component";
 
-const Sidebar = lazy(() => import("@/components/organisms/sidebar/sidebar"));
+const Sidebar = lazy(() => import("../../../organisms/sidebar/sidebar"));
 const MobileHeader = lazy(
-	() => import("@/components/organisms/mobile-header/mobile-header"),
+	() => import("../../../organisms/mobile-header/mobile-header"),
 );
 
 // Matches Tailwind's `xl` breakpoint, which PageLayout uses for its header.

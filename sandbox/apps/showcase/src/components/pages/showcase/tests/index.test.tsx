@@ -1,10 +1,10 @@
 import type { projectDataSchemaType } from "@engineering-sandbox/project-data/project-data-types";
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { handleProjectData } from "@/services/handle-project-data";
+import { handleProjectData } from "../../../../services/handle-project-data";
 import { ShowcasePage } from "..";
 
-vi.mock("@/services/handle-project-data", () => ({
+vi.mock("../../../../services/handle-project-data", () => ({
 	handleProjectData: vi.fn(),
 }));
 

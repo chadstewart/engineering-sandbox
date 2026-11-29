@@ -1,5 +1,5 @@
-import { SidebarContentWrapper } from "@/components/molecules/sidebar-content/sidebar-content-wrapper";
-import { SidebarHeader } from "@/components/molecules/sidebar-header/sidebar-header";
+import { SidebarContentWrapper } from "../../molecules/sidebar-content/sidebar-content-wrapper";
+import { SidebarHeader } from "../../molecules/sidebar-header/sidebar-header";
 
 const Sidebar = () => {
 	return (

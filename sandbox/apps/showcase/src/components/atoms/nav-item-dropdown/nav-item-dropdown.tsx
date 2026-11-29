@@ -1,4 +1,4 @@
-import type { NavItemBase } from "@/lib/types/nav-item-props";
+import type { NavItemBase } from "../../../lib/types/nav-item-props";
 import Icon from "../icon/icon";
 
 export const NavItemDropdown = ({ text, icon, iconAlt }: NavItemBase) => {

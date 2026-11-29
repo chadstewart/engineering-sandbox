@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { PiCodesandboxLogoFill } from "react-icons/pi";
-import Icon from "@/components/atoms/icon/icon";
+import Icon from "../../atoms/icon/icon";
 
 interface LinkProps {
 	link?: boolean;

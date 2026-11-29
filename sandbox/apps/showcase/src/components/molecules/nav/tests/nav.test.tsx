@@ -12,7 +12,7 @@ import {
 	type MockInstance,
 	vi,
 } from "vitest";
-import type { NavItemProps } from "@/lib/types/nav-item-props";
+import type { NavItemProps } from "../../../../lib/types/nav-item-props";
 import { Nav } from "../nav";
 
 const makeChildren = (count: number) =>

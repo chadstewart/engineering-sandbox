@@ -2,7 +2,7 @@ import { screen } from "@testing-library/react";
 import { renderWithRouter } from "@tests/utils/render-with-router";
 import { IoHomeSharp } from "react-icons/io5";
 import { describe, expect, it } from "vitest";
-import type { NavItemProps } from "@/lib/types/nav-item-props";
+import type { NavItemProps } from "../../../../lib/types/nav-item-props";
 import { NavItem } from "../nav-item";
 
 const LOCK_ALT = "You need to be signed in to view this link";

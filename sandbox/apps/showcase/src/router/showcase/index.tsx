@@ -5,7 +5,7 @@ export const showcaseRoute = createRoute({
 	getParentRoute: () => pageLayoutRoute,
 	path: "/showcase",
 	component: lazyRouteComponent(
-		() => import("@/components/pages/showcase"),
+		() => import("../../components/pages/showcase"),
 		"ShowcasePage",
 	),
 });

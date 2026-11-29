@@ -5,7 +5,7 @@ export const homeRoute = createRoute({
 	getParentRoute: () => pageLayoutRoute,
 	path: "/",
 	component: lazyRouteComponent(
-		() => import("@/components/pages/home"),
+		() => import("../../components/pages/home"),
 		"HomePage",
 	),
 });
