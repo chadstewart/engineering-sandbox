@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { projectDataSchema, showcaseSchema } from "./project-data-types";
+import { projectDataSchema, showcaseSchema } from "../project-data-types";
 
 const validProject = {
 	title: "Project",
