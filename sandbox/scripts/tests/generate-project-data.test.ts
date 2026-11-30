@@ -19,7 +19,11 @@ import {
 } from "../generate-project-data.ts";
 
 const execFileAsync = promisify(execFile);
-const scriptPath = path.join(import.meta.dirname, "..", "generate-project-data.ts");
+const scriptPath = path.join(
+	import.meta.dirname,
+	"..",
+	"generate-project-data.ts",
+);
 
 const validShowcase = (overrides: Record<string, unknown> = {}) => ({
 	title: "Project",
