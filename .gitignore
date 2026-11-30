@@ -4,5 +4,5 @@ node_modules
 .serverless
 *static
 coverage
-*.env*
+*.env
 misc/docs/plans

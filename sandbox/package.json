@@ -16,7 +16,7 @@
 		"test:scripts": "vitest run --config scripts/vitest.config.ts",
 		"test:scripts:coverage": "vitest run --config scripts/vitest.config.ts --coverage",
 		"generate:project-data": "node scripts/generate-project-data.ts",
-		"verify": "pnpm run format-and-lint && pnpm run check-types && pnpm run test"
+		"verify": "pnpm run format-and-lint && pnpm run check-types && pnpm run test && turbo run build"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.5.3",

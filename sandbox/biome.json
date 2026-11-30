@@ -10,7 +10,7 @@
 			"!**/coverage",
 			"!**/node_modules",
 			"!apps/3rd-party-apps",
-			"!packages/ui/src/globals.css"
+			"!packages/ui/src/styles/globals.css"
 		]
 	},
 	"formatter": { "enabled": true, "indentStyle": "tab" },
