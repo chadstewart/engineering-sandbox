@@ -2,6 +2,7 @@
   "permissions": {
     "allow": [
       "Bash(pnpm build)",
+      "Bash(pnpm build --force)",
       "Bash(pnpm verify)",
       "Bash(pnpm check-types)",
       "Bash(pnpm test:scripts)",
