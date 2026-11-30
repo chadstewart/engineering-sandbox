@@ -16,7 +16,7 @@ import {
 	getProjectNames,
 	readShowcaseFile,
 	writeIfChanged,
-} from "./generate-project-data.ts";
+} from "../generate-project-data.ts";
 
 const execFileAsync = promisify(execFile);
 const scriptPath = path.join(import.meta.dirname, "generate-project-data.ts");
