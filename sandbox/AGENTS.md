@@ -14,7 +14,6 @@
 ## Commands
 
 - **Install**: `pnpm install`
-- **Run Dev**: `pnpm dev`
 - **Build Everything**: `pnpm build`
 - **Build 1 package**: `pnpm --filter <package name> build`
 - **Full check before PR**: `pnpm verify`
@@ -25,10 +24,11 @@
 ## Monorepo Rules & Conventions
 
 - **Internal Dependencies**: Link local packages using `"workspace:*"` in `package.json`. Never use relative imports across package boundaries unless explicitly stated/documented (e.g., do not import `../../packages/ui/src/button`)
-- **UI Architecture**: UI should be architected using Atomic Design unless otherwise stated. All components should be split into Container / Presentation pattern unless otherwise stated
+- **UI Architecture**: UI should be architected using Atomic Design unless otherwise stated. Components with anything but presentation logic should be split into Container / Presentation pattern unless otherwise stated. The presentation and container files should be separate with the container being `index.tsx`
 - **Testing**: All projects, unless otherwise stated/documented, should use `packages/vitest-config`. Unit tests should be co-located in the folder it is testing in a sub-folder called `tests`
+- **Testing CI**: `pnpm test:scripts` will run all the tests for CI/CD scripts. Only run these tests when content in the `scripts` folder has changed
 - **Storybook**: All projects with UI, unless otherwise stated/documented, should create stories that will be rendered by `apps/3rd-party-apps/storybook`. All stories should be co-located with the UI they are meant for in the sub-folder `stories`. Do not add Storybook to a project's dependencies, stories are type-checked through `apps/3rd-party-apps/storybook/tsconfig.stories.json`. Here's a guide to add to the Storybook instance [ADD_EXTERNAL_PROJECTS_README.md](apps/3rd-party-apps/storybook/ADD_EXTERNAL_PROJECTS_README.md)
-- **Do not make development changes in apps/3rd-party-apps/\***: Apps in this folder are not owned by this repo and only assist projects in the repo. Do not attempt any development work in any app in this folder
+- **Do not make development changes in apps/3rd-party-apps/\***: Apps in this folder are not owned by this repo and only assist projects in the repo. Do not attempt any development work in any app in this folder unless explicitly. Only configuration changes described in [ADD_EXTERNAL_PROJECTS_README.md](apps/3rd-party-apps/storybook/ADD_EXTERNAL_PROJECTS_README.md) are allowed, nothing else
 
 ## Package-Specific Instructions
 

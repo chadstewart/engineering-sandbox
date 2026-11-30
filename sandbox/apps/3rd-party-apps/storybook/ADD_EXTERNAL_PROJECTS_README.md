@@ -12,7 +12,7 @@ external project.
 
 Tailwind v4 scans source files for class names starting from wherever its
 CSS entry point is imported. Storybook's entry point is
-[`preview.tsx`](./preview.tsx), which lives inside `apps/3rd-party-apps/storybook`. Tailwind
+[`.storybook/preview.tsx`](./.storybook/preview.tsx), which lives inside `apps/3rd-party-apps/storybook`. Tailwind
 has no reason to look inside sibling packages/apps unless it's told to, so
 any component imported from `packages/ui` or `apps/showcase` renders in
 Storybook with unstyled (or partially styled) markup, even though the same
@@ -28,9 +28,9 @@ Fixing this requires two things working together:
 
 ## The pieces
 
-### 1. `external-projects.css`
+### 1. `.storybook/external-projects.css`
 
-[`external-projects.css`](./external-projects.css) is the single place that
+[`.storybook/external-projects.css`](./.storybook/external-projects.css) is the single place that
 tells Tailwind about styles and source files living outside
 `apps/3rd-party-apps/storybook`:
 
@@ -58,17 +58,25 @@ tells Tailwind about styles and source files living outside
   did not reliably resolve — a plain relative path from `.storybook/` up
   through the monorepo works consistently.
 
-### 2. `preview.tsx`
+### 2. `.storybook/preview.tsx`
 
-[`preview.tsx`](./preview.tsx) imports the file above so Storybook actually
-loads it as part of the global preview:
+[`.storybook/preview.tsx`](./.storybook/preview.tsx) imports the file above
+so Storybook actually loads it as part of the global preview:
 
 ```ts
-import './external-projects.css'
+import "./external-projects.css";
 ```
 
-This is the only line needed here — all the actual source/import
+This is the only styling line needed here — all the actual source/import
 configuration stays in `external-projects.css`.
+
+`preview.tsx` also wraps every story in a TanStack memory router
+(`withRouter`), so components that use `<Link>` or `<Outlet>` render without
+extra setup. Set `parameters.router` on a story to control it:
+
+```ts
+parameters: { router: { initialEntries: ["/about"], outlet: <p>Page</p> } }
+```
 
 ### 3. Workspace package `exports`
 
@@ -94,11 +102,11 @@ Two things worth calling out:
   (`src/styles/...`), not the built `dist/styles/...` file that
   `./globals.css` points to. Storybook (via Vite) runs against source, and
   waiting on a `dist` build being present/fresh was the root cause of
-  components rendering unstyled early on (see the "not build built"
-  history in this repo).
+  components rendering unstyled early on.
 - `./package.json` must be exported too, or Node's resolver can't find the
   package root when other tools (e.g. Storybook's `getAbsolutePath` helper
-  in [`main.ts`](./main.ts)) try to resolve `<package>/package.json`.
+  in [`.storybook/main.ts`](./.storybook/main.ts)) try to resolve
+  `<package>/package.json`.
 
 The same principle applies to any other workspace package you want
 Storybook to render: it needs an `exports` entry for whatever subpath is
@@ -118,8 +126,9 @@ For Storybook to find and build stories from an external project at all
 - The project listed as a workspace `devDependency` in
   `apps/3rd-party-apps/storybook/package.json` (e.g. `"@engineering-sandbox/showcase":
   "workspace:*"`), so pnpm links it and Vite can resolve imports from it.
-- A glob entry in the `stories` array of [`main.ts`](./main.ts) pointing at
-  that project's `*.stories.@(js|jsx|mjs|ts|tsx)` files.
+- A glob entry in the `stories` array of
+  [`.storybook/main.ts`](./.storybook/main.ts) pointing at that project's
+  `*.stories.@(js|jsx|mjs|ts|tsx)` files.
 
 ### 5. Type-checking stories with `tsconfig.stories.json`
 
@@ -133,6 +142,10 @@ instead, through [`tsconfig.stories.json`](./tsconfig.stories.json):
 - Each project's `tsconfig.json` references `tsconfig.stories.json`, so the
   project's own `tsc -b` runs the check with its own TypeScript version, and
   VS Code finds a project for the story files.
+
+Today only `apps/showcase` is checked this way. `packages/ui` predates this
+setup: it still lists `storybook` and `@storybook/nextjs-vite` as its own
+`devDependencies` and type-checks its stories with its own `tsconfig.json`.
 
 The `@storybook/react-vite` mapping points at
 `./node_modules/@storybook/react-vite/dist/index.d.ts`, not the package
@@ -157,7 +170,7 @@ not invalidate the project's cached build when only this file changes. Run
    `apps/3rd-party-apps/storybook`.
 3. Add a `stories` glob for the package in `.storybook/main.ts`.
 4. Add an `@source "../../../../<path>/src/**/*.{ts,tsx}"` line to
-   `external-projects.css`, using a relative path (not a package
+   `.storybook/external-projects.css`, using a relative path (not a package
    specifier), pointing at the package's component source.
 5. If the package has its own base styles/theme (colors, tokens, etc.) that
    aren't already pulled in transitively, add an `@import` for its CSS
@@ -171,6 +184,6 @@ not invalidate the project's cached build when only this file changes. Run
    Then add `{ "path": "<relative path>/apps/3rd-party-apps/storybook/tsconfig.stories.json" }`
    to the `references` in the package's own `tsconfig.json`. Don't add
    Storybook packages to the package's dependencies.
-7. Restart the Storybook dev server (Tailwind's `@source`/`@import`
-   resolution is picked up at startup, not always hot-reloaded reliably
-   mid-session).
+7. Restart the Storybook dev server (`pnpm dev` in this folder, served on
+   port 6006). Tailwind's `@source`/`@import` resolution is picked up at
+   startup, not always hot-reloaded reliably mid-session.

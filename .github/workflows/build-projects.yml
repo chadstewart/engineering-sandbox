@@ -22,7 +22,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 26
           cache: 'pnpm'
           cache-dependency-path: 'sandbox/pnpm-lock.yaml'
 
@@ -33,5 +33,5 @@ jobs:
 
       # 5. Run the lint check
       - name: Build Projects
-        run: pnpm run build
+        run: pnpm run verify
         working-directory: 'sandbox'
