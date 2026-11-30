@@ -15,6 +15,7 @@
 
 - **Install**: `pnpm install`
 - **Build Everything**: `pnpm build`
+- **Rebuild Everything**: `pnpm build --force`
 - **Build 1 package**: `pnpm --filter <package name> build`
 - **Full check before PR**: `pnpm verify`
 - **Lint/fix**: `pnpm format-and-lint:fix`
