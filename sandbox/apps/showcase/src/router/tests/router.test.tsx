@@ -29,7 +29,12 @@ const renderApp = (path: string) => {
 	return router;
 };
 
-const pageHeader = () => screen.findByRole("heading", { level: 2 });
+// The heading can render before its text updates, so retry the text check
+// rather than asserting once on the first heading found.
+const expectPageHeader = (name: RegExp) =>
+	waitFor(() => {
+		expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(name);
+	});
 
 describe("app router", () => {
 	const originalWidth = window.innerWidth;
@@ -52,7 +57,9 @@ describe("app router", () => {
 		renderApp(path);
 
 		expect(await screen.findByText(content)).toBeInTheDocument();
-		expect(document.title).toBe(`The Engineering Sandbox | ${title}`);
+		await waitFor(() => {
+			expect(document.title).toBe(`The Engineering Sandbox | ${title}`);
+		});
 		// MainLayout
 		expect(await screen.findByRole("complementary")).toBeInTheDocument();
 		expect(screen.getByRole("contentinfo")).toBeInTheDocument();
@@ -67,7 +74,7 @@ describe("app router", () => {
 	])("shows the page name in the PageLayout header at %s", async (path, name) => {
 		renderApp(path);
 
-		expect(await pageHeader()).toHaveTextContent(new RegExp(`^${name}$`));
+		await expectPageHeader(new RegExp(`^${name}$`));
 	});
 
 	it("renders the 404 page for an unknown path", async () => {
@@ -76,30 +83,32 @@ describe("app router", () => {
 		expect(
 			await screen.findByText("404 | Well this isn't good..."),
 		).toBeInTheDocument();
-		expect(document.title).toBe("The Engineering Sandbox | 404 | Not Found");
+		await waitFor(() => {
+			expect(document.title).toBe("The Engineering Sandbox | 404 | Not Found");
+		});
 	});
 
 	it("updates the PageLayout header after client-side navigation", async () => {
 		const user = userEvent.setup();
 		renderApp("/about");
-		expect(await pageHeader()).toHaveTextContent(/^about$/);
+		await expectPageHeader(/^about$/);
 
 		await user.click(screen.getByRole("link", { name: /Showcase/ }));
 
 		expect(await screen.findByText("Weather App")).toBeInTheDocument();
-		await waitFor(async () => {
-			expect(await pageHeader()).toHaveTextContent(/^showcase$/);
+		await expectPageHeader(/^showcase$/);
+		await waitFor(() => {
+			expect(document.title).toBe("The Engineering Sandbox | Showcase");
 		});
-		expect(document.title).toBe("The Engineering Sandbox | Showcase");
 	});
 
 	it("updates the PageLayout header when navigating with the router", async () => {
 		const router = renderApp("/showcase");
-		expect(await pageHeader()).toHaveTextContent(/^showcase$/);
+		await expectPageHeader(/^showcase$/);
 
 		await act(() => router.navigate({ to: "/" }));
 
 		expect(await screen.findByText("Hello world!")).toBeInTheDocument();
-		expect(await pageHeader()).toHaveTextContent(/^Home$/);
+		await expectPageHeader(/^Home$/);
 	});
 });
